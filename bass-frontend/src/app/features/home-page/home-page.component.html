@@ -1,0 +1,9 @@
+<h1>Welcome to BASS</h1>
+<h2>BAGGER Accounting Software Suite</h2>
+
+@if (!authService.authenticated()) {
+  <p>You are not logged in.</p>
+}
+
+<button routerLink="/login">Log in</button>
+<button (click)="authService.logout()">Log out</button>
