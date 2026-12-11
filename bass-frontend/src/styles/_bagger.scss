@@ -2,18 +2,19 @@
 :root {
   color-scheme: dark;
 
-  --primary: #65b045;       // leaf green
+  --primary: #65b045; // leaf green
   --primary-light: #8fcf6f; // lighter leaf green
-  --secondary: #e39f61;     // beer
-  --accent: #62c6c0;        // sky blue
-  --accent-dark: #018678;   // logo shadow blue
+  --secondary: #e39f61; // beer
+  --accent: #62c6c0; // sky blue
+  --accent-dark: #018678; // logo shadow blue
 
-  --text: #faf3eb;          // off-white
-  --background: #1e1105;    // near-black earth
-  --border: #5e3c19;        // earth brown
+  --text: #faf3eb; // off-white
+  --background: #1e1105; // near-black earth
+  --background-sidenav: #1b0e02;
+  --border: #5e3c19; // earth brown
 
   --dark-green: #2c8e08;
   --red: #e11616;
-  --brown: #3d2002;         // dark earth, for cards/surfaces
+  --brown: #3d2002; // dark earth, for cards/surfaces
   --grey: #8b8787;
 }

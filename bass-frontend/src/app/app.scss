@@ -2,5 +2,8 @@
   .wrapper {
     display: grid;
     grid-template-columns: 20vw auto;
+    &.closed{
+      grid-template-columns: 5vw auto;
+    }
   }
 }

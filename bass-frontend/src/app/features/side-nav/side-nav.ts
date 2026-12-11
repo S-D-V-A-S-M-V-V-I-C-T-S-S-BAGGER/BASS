@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { SidenavService } from './services/sidenav.service';
 
 @Component({
   imports: [],
@@ -6,4 +7,9 @@ import { Component } from '@angular/core';
   styleUrl: './side-nav.scss',
   templateUrl: './side-nav.html',
 })
-export class SideNav {}
+export class SideNav {
+  private readonly sidenavService = inject(SidenavService);
+  private toggleSidenav() {
+    this.sidenavService.sidenavClosed.update((value) => !value);
+  }
+}
