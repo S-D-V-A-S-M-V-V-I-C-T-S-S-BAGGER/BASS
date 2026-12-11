@@ -1,0 +1,8 @@
+<button (click)="parseRawInput()">Parse</button>
+<textarea [(ngModel)]="rawInput"></textarea>
+
+<div class="new-items">
+  @for (item of creationObjects(); track $index) {
+    <app-mutation-row-item [mutation]="item"/>
+  }
+</div>

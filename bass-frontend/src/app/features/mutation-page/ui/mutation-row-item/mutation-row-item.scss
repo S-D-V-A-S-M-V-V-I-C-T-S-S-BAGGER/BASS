@@ -1,0 +1,11 @@
+:host{
+  .wrapper{
+    display: flex;
+    justify-content: space-evenly;
+
+    .name-title{
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}

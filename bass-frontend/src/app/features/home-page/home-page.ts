@@ -10,6 +10,5 @@ import { stringify } from 'vitest/internal/browser';
   templateUrl: './home-page.html',
 })
 export class HomePage {
-  protected readonly stringify = stringify;
   private readonly authService = inject(AuthService);
 }
