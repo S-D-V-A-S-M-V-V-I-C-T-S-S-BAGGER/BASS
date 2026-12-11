@@ -6,6 +6,7 @@
   font-family: serif;
   border-color: var(--border);
   background: var(--background);
+  color: var(--text);
 }
 
 button {
@@ -19,10 +20,6 @@ button {
 
   &.button-secondary {
     background-color: var(--secondary);
-  }
-
-  &.button-cancel {
-    background-color: var(--error);
   }
 }
 

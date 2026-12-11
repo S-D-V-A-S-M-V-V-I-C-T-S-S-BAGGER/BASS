@@ -1,14 +1,15 @@
-// Bagger colours, taken from dispuutbagger.nl
+// Bagger colours (dark mode), based on dispuutbagger.nl
 :root {
-  --primary: #538f40;       // leaf green
-  --primary-light: #65b045; // light leaf green
-  --secondary: #ce8d4a;     // beer
+  color-scheme: dark;
+
+  --primary: #65b045;       // leaf green
+  --primary-light: #8fcf6f; // lighter leaf green
+  --secondary: #e39f61;     // beer
   --accent: #62c6c0;        // sky blue
   --accent-dark: #018678;   // logo shadow blue
-  --error: #a1291e;
 
-  --brown: #825a30;         // earth
-  --text: #3d2002;          // dark earth
-  --background: #faf9f7;    // off-white
-  --border: #f0decc;        // light beige
+  --brown: #3d2002;         // dark earth, for cards/surfaces
+  --text: #faf3eb;          // off-white
+  --background: #1e1105;    // near-black earth
+  --border: #5e3c19;        // earth brown
 }

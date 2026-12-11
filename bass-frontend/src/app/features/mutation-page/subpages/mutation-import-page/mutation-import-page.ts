@@ -18,6 +18,5 @@ export class MutationImportPage {
   private parseRawInput() {
     const parsed = this.mutationService.parseNewMutations(this.rawInput());
     this.creationObjects.set(parsed);
-    console.log(parsed);
   }
 }
