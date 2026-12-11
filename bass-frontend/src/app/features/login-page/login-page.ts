@@ -1,16 +1,16 @@
 import { Component, inject } from '@angular/core';
-import { LoginFormComponent } from './ui/login-form/login-form.component';
+import { LoginForm } from './ui/login-form/login-form';
 import { AuthService, Credentials } from './services/auth.service';
 import { Router } from '@angular/router';
 import { NotificationService } from '../../shared/services/notification.service';
 
 @Component({
-  imports: [LoginFormComponent],
+  imports: [LoginForm],
   selector: 'app-login-page',
-  styleUrl: './login-page.component.scss',
-  templateUrl: './login-page.component.html',
+  styleUrl: './login-page.scss',
+  templateUrl: './login-page.html',
 })
-export class LoginPageComponent {
+export class LoginPage {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly notification = inject(NotificationService);

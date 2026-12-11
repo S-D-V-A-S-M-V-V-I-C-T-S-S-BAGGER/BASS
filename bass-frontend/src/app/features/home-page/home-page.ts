@@ -6,10 +6,10 @@ import { stringify } from 'vitest/internal/browser';
 @Component({
   imports: [RouterLink],
   selector: 'app-home-page.component',
-  styleUrl: './home-page.component.scss',
-  templateUrl: './home-page.component.html',
+  styleUrl: './home-page.scss',
+  templateUrl: './home-page.html',
 })
-export class HomePageComponent {
+export class HomePage {
   protected readonly stringify = stringify;
   private readonly authService = inject(AuthService);
 }

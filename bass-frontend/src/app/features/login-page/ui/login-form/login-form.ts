@@ -6,10 +6,10 @@ import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
 @Component({
   imports: [ReactiveFormsModule, MatFormField, MatLabel, MatInput],
   selector: 'app-login-form',
-  styleUrl: './login-form.component.scss',
-  templateUrl: './login-form.component.html',
+  styleUrl: './login-form.scss',
+  templateUrl: './login-form.html',
 })
-export class LoginFormComponent {
+export class LoginForm {
   public readonly formSubmitted = output<Credentials>();
   private readonly fb = inject(FormBuilder);
   private readonly form = this.fb.nonNullable.group({
