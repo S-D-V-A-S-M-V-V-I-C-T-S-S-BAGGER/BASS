@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../login-page/services/auth.service';
-import { stringify } from 'vitest/internal/browser';
+import { sideNavRoutes } from '../../app.routes';
 
 @Component({
   imports: [RouterLink],
@@ -9,6 +9,10 @@ import { stringify } from 'vitest/internal/browser';
   styleUrl: './home-page.scss',
   templateUrl: './home-page.html',
 })
-export class HomePage {
+export class HomePage implements OnInit {
   private readonly authService = inject(AuthService);
+
+  ngOnInit(): void {
+    console.log(sideNavRoutes);
+  }
 }

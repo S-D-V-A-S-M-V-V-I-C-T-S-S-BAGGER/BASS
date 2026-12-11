@@ -15,7 +15,34 @@ export const routes: Routes = [
     component: MutationPage,
   },
   {
-    path: 'mutation-import',
+    path: 'mutations/import',
     component: MutationImportPage,
   },
 ];
+
+export interface SideNavRoute {
+  path: string;
+  children: SideNavRoute[];
+}
+
+export const sideNavRoutes: SideNavRoute[] = createSideNavRoutes();
+
+function createSideNavRoutes(): SideNavRoute[] {
+  const root: SideNavRoute[] = [];
+
+  for (const { path } of routes) {
+    if (!path) continue;
+
+    let level = root;
+    for (const segment of path.split('/')) {
+      let node = level.find((r) => r.path === segment);
+      if (!node) {
+        node = { path: segment, children: [] };
+        level.push(node);
+      }
+      level = node.children;
+    }
+  }
+
+  return root;
+}
