@@ -2,7 +2,7 @@ package main
 
 import (
 	"log"
-
+    _ "dispuutbagger.nl/bass/migrations"
 	"ganigeorgiev.com/pocketbase/pocketbase"
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/osutils"
