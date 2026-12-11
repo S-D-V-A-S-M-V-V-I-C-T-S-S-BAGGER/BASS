@@ -10,6 +10,7 @@
 
     .amount {
       text-align: center;
+      align-self: center;
 
       &.positive {
         background-color: var(--dark-green);

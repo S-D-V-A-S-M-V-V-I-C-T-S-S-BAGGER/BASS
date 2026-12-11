@@ -1,8 +1,12 @@
 <div class="actions">
-  <button [disabled]="loading()" class="button-secondary" (click)="parseRawInput()">Parse</button>
-  <button [disabled]="loading()" class="button-primary" (click)="createMutations()">Create</button>
+  <div class="action-input">
+    <input type="file" (change)="uploadFile($event)" hidden #fileUpload>
+    <button [disabled]="loading()" class="button-secondary" (click)="fileUpload.click()">Upload</button>
+    <button [disabled]="loading()" class="button-secondary" (click)="parseRawInput()">Parse</button>
+  </div>
+  <button [disabled]="loading() || creationObjects().length === 0" class="button-primary" (click)="createMutations()">Create</button>
 </div>
-<textarea id="raw-input" [(ngModel)]="rawInput"></textarea>
+<textarea id="raw-input" [disabled]="loading()" [(ngModel)]="rawInput"></textarea>
 
 <div class="new-items">
   @let states = uploadStates();

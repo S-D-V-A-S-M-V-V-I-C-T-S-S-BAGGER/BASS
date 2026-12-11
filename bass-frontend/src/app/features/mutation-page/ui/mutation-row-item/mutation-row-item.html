@@ -4,5 +4,6 @@
     <p>{{ mutation().date }}</p>
   </div>
   <p>{{ mutation().description }}</p>
-  <p class="amount" [class]="{positive: mutation().amount >= 0, negative: mutation().amount < 0}">{{ mutation().amount }}</p>
+  <p class="amount"
+     [class]="{positive: mutation().amount >= 0, negative: mutation().amount < 0}">{{ formatCurrency(mutation().amount) }}</p>
 </div>

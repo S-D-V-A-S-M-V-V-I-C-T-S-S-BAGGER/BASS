@@ -66,6 +66,18 @@ export class MutationImportPage {
       });
   }
 
+  private async uploadFile($event: Event) {
+    this.loading.set(true);
+    const element = $event.target as HTMLInputElement;
+    const file = element.files?.[0];
+    if (!file) {
+      this.loading.set(false);
+      return;
+    }
+    this.rawInput.set(await file.text());
+    this.loading.set(false);
+  }
+
   private setUploadState(index: number, state: UploadState) {
     this.uploadStates.update((states) => {
       return states.map((state1, index1) => (index === index1 ? state : state1));
