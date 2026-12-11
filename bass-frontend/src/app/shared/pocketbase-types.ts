@@ -111,7 +111,6 @@ export type UsersRecord = {
 	email: string
 	emailVisibility?: boolean
 	id: string
-	isKlei?: boolean
 	isTreasurer?: boolean
 	name?: string
 	password: string
