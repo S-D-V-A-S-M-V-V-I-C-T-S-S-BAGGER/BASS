@@ -75,6 +75,7 @@ export class MutationImportPage {
       return;
     }
     this.rawInput.set(await file.text());
+    this.parseRawInput();
     this.loading.set(false);
   }
 
