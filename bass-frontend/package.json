@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start-app": "pnpm gen-types && ng serve",
+    "gen-types": "npx pocketbase-typegen --url http://localhost:8090 --email rikhjsmits@gmail.com --password '12345678' --out 'src/app/shared/pocketbase-types.ts'",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
@@ -18,6 +19,7 @@
     "@angular/material": "^22.3.2",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "material-icons": "^1.13.14",
     "papaparse": "^5.7.1",
     "pocketbase": "^0.29.0",
     "rxjs": "~7.8.0",

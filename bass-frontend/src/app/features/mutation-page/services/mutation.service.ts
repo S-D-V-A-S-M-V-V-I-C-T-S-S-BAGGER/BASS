@@ -18,7 +18,11 @@ export class MutationService {
   }
 
   public createMutation(mutation: Create<'mutations'>) {
-    return fromPromise(pb.collection('mutations').create(mutation));
+    return fromPromise(
+      pb.collection('mutations').create(mutation, {
+        requestKey: null,
+      }),
+    );
   }
 
   public parseNewMutations(text: string): Create<'mutations'>[] {
@@ -26,6 +30,7 @@ export class MutationService {
       header: true,
       delimiter: ';',
       dynamicTyping: true,
+      skipEmptyLines: true,
       transformHeader: (header) => header.toLowerCase().trim(),
     });
     return stream.data.map((value) => ({

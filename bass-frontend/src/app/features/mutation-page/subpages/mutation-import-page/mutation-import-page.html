@@ -1,8 +1,19 @@
-<button class="button-primary" (click)="parseRawInput()">Parse</button>
-<textarea [(ngModel)]="rawInput"></textarea>
+<div class="actions">
+  <button [disabled]="loading()" class="button-secondary" (click)="parseRawInput()">Parse</button>
+  <button [disabled]="loading()" class="button-primary" (click)="createMutations()">Create</button>
+</div>
+<textarea id="raw-input" [(ngModel)]="rawInput"></textarea>
 
 <div class="new-items">
+  @let states = uploadStates();
   @for (item of creationObjects(); track $index) {
-    <app-mutation-row-item [mutation]="item"/>
+    <div class="new-item">
+      @if (showStates()) {
+        <div class="icon">
+          <mat-icon>{{ getUploadStateIcon(states[$index]) }}</mat-icon>
+        </div>
+      }
+      <app-mutation-row-item [mutation]="item"/>
+    </div>
   }
 </div>

@@ -1,11 +1,41 @@
-:host{
-  .wrapper{
-    display: flex;
-    justify-content: space-evenly;
+:host {
+  .wrapper {
+    display: grid;
+    grid-template-columns: 20% auto 10%;
+    border: 1px solid var(--border);
+    height: 70px;
+    column-gap: 4px;
+    max-height: 70px;
 
-    .name-title{
+
+    .amount {
+      text-align: center;
+
+      &.positive {
+        background-color: var(--dark-green);
+      }
+
+      &.negative {
+        background-color: var(--red);
+      }
+    }
+
+    .name-date {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid;
+      border-radius: 0;
+      margin: 4px;
+      border-color: var(--border);
     }
   }
+}
+
+* {
+  background-color: var(--brown);
+}
+
+p {
+  overflow-y: hidden;
 }

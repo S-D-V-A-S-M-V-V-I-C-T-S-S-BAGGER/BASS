@@ -101,6 +101,7 @@ export type MutationsRecord = {
 	date: IsoDateString
 	description?: string
 	id: string
+	isFinished?: boolean
 	updated: IsoAutoDateString
 }
 

@@ -1,8 +1,8 @@
 <div class="wrapper">
-  <p>{{ mutation().amount }}</p>
-  <div class="name-title">
+  <div class="name-date">
     <p>{{ mutation().counterPartyName }}</p>
-    <p>{{ mutation().description }}</p>
+    <p>{{ mutation().date }}</p>
   </div>
-  <p>{{mutation().date}}</p>
+  <p>{{ mutation().description }}</p>
+  <p class="amount" [class]="{positive: mutation().amount >= 0, negative: mutation().amount < 0}">{{ mutation().amount }}</p>
 </div>

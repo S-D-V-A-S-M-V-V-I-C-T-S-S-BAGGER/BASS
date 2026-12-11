@@ -1,6 +1,44 @@
 :host {
-  .new-items{
+  display: flex;
+  flex-direction: column;
+  margin: 16px;
+  gap: 8px;
+
+  #raw-input {
+    height: 400px;
+  }
+
+  .actions {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .new-items {
     display: flex;
     flex-direction: column;
+    gap: 8px;
+
+    .new-item {
+      .icon {
+        width: 5%;
+        display: flex;
+        justify-content: center;
+
+        mat-icon {
+          align-self: center;
+        }
+      }
+
+      app-mutation-row-item {
+        width: 100%;
+      }
+
+      display: flex;
+    }
   }
 }
