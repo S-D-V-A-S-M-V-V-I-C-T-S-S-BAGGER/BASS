@@ -96,10 +96,12 @@ export type SuperusersRecord = {
 	verified?: boolean
 }
 
-export type BalancesRecord<Tbalance = unknown> = {
-	balance?: null | Tbalance
+export type BalancesRecord = {
+	balance: number
+	created: IsoAutoDateString
 	id: string
-	name?: string
+	updated: IsoAutoDateString
+	user: RecordIdString
 }
 
 export type MutationsRecord = {
@@ -143,7 +145,7 @@ export type ExternalauthsResponse<Texpand = unknown> = Required<ExternalauthsRec
 export type MfasResponse<Texpand = unknown> = Required<MfasRecord> & BaseSystemFields<Texpand>
 export type OtpsResponse<Texpand = unknown> = Required<OtpsRecord> & BaseSystemFields<Texpand>
 export type SuperusersResponse<Texpand = unknown> = Required<SuperusersRecord> & AuthSystemFields<Texpand>
-export type BalancesResponse<Tbalance = unknown, Texpand = unknown> = Required<BalancesRecord<Tbalance>> & BaseSystemFields<Texpand>
+export type BalancesResponse<Texpand = unknown> = Required<BalancesRecord> & BaseSystemFields<Texpand>
 export type MutationsResponse<Texpand = unknown> = Required<MutationsRecord> & BaseSystemFields<Texpand>
 export type TransactionsResponse<Texpand = unknown> = Required<TransactionsRecord> & BaseSystemFields<Texpand>
 export type UsersResponse<Texpand = unknown> = Required<UsersRecord> & AuthSystemFields<Texpand>
