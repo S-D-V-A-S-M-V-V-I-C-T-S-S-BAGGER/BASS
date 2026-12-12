@@ -1,3 +1,21 @@
 <div class="wrapper">
-  <button (click)="toggleSidenav()">CLOSE</button>
+  <button (click)="toggleSidenav()">
+    @if (sidenavService.sidenavClosed()) {
+      <mat-icon>arrow_right</mat-icon>
+    } @else {
+      <mat-icon>arrow_left</mat-icon>
+    }
+  </button>
+
+  @let routes = sideNavRoutes;
+  <div class="parents">
+    @for (route of routes; track route.path) {
+      <ul (click)="toggleParentRoute(route.path)">{{ formatRoutePath(route.path) }}</ul>
+      @if (isParentRouteOpen(route.path)) {
+        @for (child of route.children; track child) {
+          <li>{{ formatRoutePath(child) }}</li>
+        }
+      }
+    }
+  </div>
 </div>

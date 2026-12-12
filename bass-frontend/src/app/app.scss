@@ -2,6 +2,8 @@
   .wrapper {
     display: grid;
     grid-template-columns: 20vw auto;
+    gap: 8px;
+    transition: grid-template-columns 0.4s ease-in-out;
     &.closed{
       grid-template-columns: 5vw auto;
     }
