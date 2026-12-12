@@ -11,7 +11,9 @@ export const Collections = {
 	Mfas: "_mfas",
 	Otps: "_otps",
 	Superusers: "_superusers",
+	Balances: "balances",
 	Mutations: "mutations",
+	Transactions: "transactions",
 	Users: "users",
 } as const
 export type Collections = typeof Collections[keyof typeof Collections]
@@ -94,6 +96,12 @@ export type SuperusersRecord = {
 	verified?: boolean
 }
 
+export type BalancesRecord<Tbalance = unknown> = {
+	balance?: null | Tbalance
+	id: string
+	name?: string
+}
+
 export type MutationsRecord = {
 	amount: number
 	counterPartyName: string
@@ -103,6 +111,16 @@ export type MutationsRecord = {
 	id: string
 	isFinished?: boolean
 	updated: IsoAutoDateString
+}
+
+export type TransactionsRecord = {
+	amountChange: number
+	amountToBagger: number
+	created: IsoAutoDateString
+	id: string
+	linkedMutation?: RecordIdString
+	updated: IsoAutoDateString
+	user: RecordIdString
 }
 
 export type UsersRecord = {
@@ -125,7 +143,9 @@ export type ExternalauthsResponse<Texpand = unknown> = Required<ExternalauthsRec
 export type MfasResponse<Texpand = unknown> = Required<MfasRecord> & BaseSystemFields<Texpand>
 export type OtpsResponse<Texpand = unknown> = Required<OtpsRecord> & BaseSystemFields<Texpand>
 export type SuperusersResponse<Texpand = unknown> = Required<SuperusersRecord> & AuthSystemFields<Texpand>
+export type BalancesResponse<Tbalance = unknown, Texpand = unknown> = Required<BalancesRecord<Tbalance>> & BaseSystemFields<Texpand>
 export type MutationsResponse<Texpand = unknown> = Required<MutationsRecord> & BaseSystemFields<Texpand>
+export type TransactionsResponse<Texpand = unknown> = Required<TransactionsRecord> & BaseSystemFields<Texpand>
 export type UsersResponse<Texpand = unknown> = Required<UsersRecord> & AuthSystemFields<Texpand>
 
 // Types containing all Records and Responses, useful for creating typing helper functions
@@ -136,7 +156,9 @@ export type CollectionRecords = {
 	_mfas: MfasRecord
 	_otps: OtpsRecord
 	_superusers: SuperusersRecord
+	balances: BalancesRecord
 	mutations: MutationsRecord
+	transactions: TransactionsRecord
 	users: UsersRecord
 }
 
@@ -146,7 +168,9 @@ export type CollectionResponses = {
 	_mfas: MfasResponse
 	_otps: OtpsResponse
 	_superusers: SuperusersResponse
+	balances: BalancesResponse
 	mutations: MutationsResponse
+	transactions: TransactionsResponse
 	users: UsersResponse
 }
 

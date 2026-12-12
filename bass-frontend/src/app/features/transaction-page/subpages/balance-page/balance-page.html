@@ -1,0 +1,8 @@
+@if (!loading()) {
+  <div class="list">
+    @for (balance of balances(); track balance.id) {
+      <p>{{ balance.name }}</p>
+      <p>{{ balance.balance }}</p>
+    }
+  </div>
+}
