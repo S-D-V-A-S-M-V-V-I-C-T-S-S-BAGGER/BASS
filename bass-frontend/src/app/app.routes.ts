@@ -22,7 +22,8 @@ export const routes: Routes = [
 
 export interface SideNavRoute {
   path: string;
-  children: { path: string; title?: string; icon?: string }[];
+  icon?: string;
+  children: { path: string; title?: string }[];
 }
 
 export const sideNavRoutes: SideNavRoute[] = createSideNavRoutes();
@@ -35,11 +36,22 @@ function createSideNavRoutes(): SideNavRoute[] {
     const segments = path.split('/');
     const level = root.find((level) => level.path === segments[0]);
     if (!level) {
-      root.push({ path: segments[0], children: [{ path }] });
+      root.push({ path: segments[0], icon: pathToIcon(path), children: [{ path }] });
     } else {
       level.children.push({ path });
     }
   }
   console.log(root);
   return root;
+}
+
+function pathToIcon(path: string): string | undefined {
+  switch (path) {
+    case 'login':
+      return 'login';
+    case 'mutations':
+      return 'receipt_long';
+    default:
+      return undefined;
+  }
 }

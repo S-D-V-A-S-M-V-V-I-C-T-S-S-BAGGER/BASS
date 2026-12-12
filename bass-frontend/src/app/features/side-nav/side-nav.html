@@ -21,7 +21,7 @@
             class="item"
             [routerLink]="child.path"
           >
-            <mat-icon>{{ child.icon ?? 'folder' }}</mat-icon>
+            <mat-icon>{{ route.icon ?? 'folder' }}</mat-icon>
             @if (!closed()) {
               <span class="label">{{ child.title ?? formatRoutePath(child.path) }}</span>
             }
@@ -33,7 +33,7 @@
             [class.open]="isParentRouteOpen(route.path)"
             (click)="toggleParentRoute(route.path)"
           >
-            <mat-icon>folder</mat-icon>
+            <mat-icon>{{ route.icon ?? 'folder' }}</mat-icon>
             <span class="label">{{ formatRoutePath(route.path) }}</span>
             <mat-icon class="chevron">expand_more</mat-icon>
           </button>
