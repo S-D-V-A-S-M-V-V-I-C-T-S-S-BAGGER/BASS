@@ -1,21 +1,59 @@
-<div class="wrapper">
-  <button (click)="toggleSidenav()">
-    @if (sidenavService.sidenavClosed()) {
-      <mat-icon>arrow_right</mat-icon>
-    } @else {
-      <mat-icon>arrow_left</mat-icon>
+<nav class="wrapper" [class.closed]="closed()">
+  <header class="header">
+    @if (!closed()) {
+      <span class="title">Bass</span>
     }
-  </button>
+    <button
+      class="toggle"
+      type="button"
+      (click)="toggleSidenav()"
+    >
+      <mat-icon>{{ closed() ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+    </button>
+  </header>
 
-  @let routes = sideNavRoutes;
-  <div class="parents">
-    @for (route of routes; track route.path) {
-      <ul (click)="toggleParentRoute(route.path)">{{ formatRoutePath(route.path) }}</ul>
-      @if (isParentRouteOpen(route.path)) {
-        @for (child of route.children; track child) {
-          <li>{{ formatRoutePath(child) }}</li>
+  <ul class="groups">
+    @for (route of sideNavRoutes; track route.path) {
+      <li class="group">
+        @if (route.children.length === 1 || closed()) {
+          @let child = route.children[0];
+          <a
+            class="item"
+            [routerLink]="child.path"
+          >
+            <mat-icon>{{ child.icon ?? 'folder' }}</mat-icon>
+            @if (!closed()) {
+              <span class="label">{{ child.title ?? formatRoutePath(child.path) }}</span>
+            }
+          </a>
+        } @else {
+          <button
+            class="item"
+            type="button"
+            [class.open]="isParentRouteOpen(route.path)"
+            (click)="toggleParentRoute(route.path)"
+          >
+            <mat-icon>folder</mat-icon>
+            <span class="label">{{ formatRoutePath(route.path) }}</span>
+            <mat-icon class="chevron">expand_more</mat-icon>
+          </button>
+
+          @if (isParentRouteOpen(route.path)) {
+            <ul class="children">
+              @for (child of route.children; track child) {
+                <li>
+                  <a
+                    class="child"
+                    [routerLink]="child.path"
+                  >
+                    {{ child.title ?? formatRoutePath(child.path) }}
+                  </a>
+                </li>
+              }
+            </ul>
+          }
         }
-      }
+      </li>
     }
-  </div>
-</div>
+  </ul>
+</nav>

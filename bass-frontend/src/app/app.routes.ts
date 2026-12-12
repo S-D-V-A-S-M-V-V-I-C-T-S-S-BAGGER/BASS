@@ -22,7 +22,7 @@ export const routes: Routes = [
 
 export interface SideNavRoute {
   path: string;
-  children: string[];
+  children: { path: string; title?: string; icon?: string }[];
 }
 
 export const sideNavRoutes: SideNavRoute[] = createSideNavRoutes();
@@ -35,9 +35,9 @@ function createSideNavRoutes(): SideNavRoute[] {
     const segments = path.split('/');
     const level = root.find((level) => level.path === segments[0]);
     if (!level) {
-      root.push({ path: segments[0], children: [path] });
+      root.push({ path: segments[0], children: [{ path }] });
     } else {
-      level.children.push(path);
+      level.children.push({ path });
     }
   }
   console.log(root);
