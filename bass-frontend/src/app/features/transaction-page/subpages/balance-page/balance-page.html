@@ -1,8 +1,16 @@
-@if (!loading()) {
-  <div class="list">
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate"/>
+} @else if (balances().length === 0) {
+  <p class="empty">No balances to show.</p>
+} @else {
+  <ul class="list">
     @for (balance of balances(); track balance.id) {
-      <p>{{ balance.name }}</p>
-      <p>{{ balance.balance }}</p>
+      <li class="row">
+        <span class="name">{{ balance.name }}</span>
+        <span class="amount" [class.negative]="balance.balance < 0">
+          {{ balance.balance | currency: 'EUR' }}
+        </span>
+      </li>
     }
-  </div>
+  </ul>
 }
