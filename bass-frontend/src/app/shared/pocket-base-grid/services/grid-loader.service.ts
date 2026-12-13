@@ -1,7 +1,7 @@
 import { Service } from '@angular/core';
 import { pb } from '../../pocketbase';
 import { fromPromise } from 'rxjs/internal/observable/innerFrom';
-import { AnyRecord } from '../model';
+import { AnyRecord } from '../grid-model';
 import { CollectionRecords } from '../../pocketbase-types';
 
 @Service()

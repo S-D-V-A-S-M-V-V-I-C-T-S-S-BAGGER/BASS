@@ -1,5 +1,5 @@
 import { Component, effect, inject, input, signal } from '@angular/core';
-import { AnyRecord, GridConfig } from './model';
+import { AnyRecord, GridConfig } from './grid-model';
 import { GridLoaderService } from './services/grid-loader.service';
 import { CollectionRecords } from '../pocketbase-types';
 import { NotificationService } from '../services/notification.service';

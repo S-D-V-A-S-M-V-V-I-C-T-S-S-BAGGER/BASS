@@ -8,4 +8,5 @@ export interface GridConfig<T extends AnyRecord> {
 
 export interface GridConfigField<T extends AnyRecord> {
   key: keyof CollectionRecords[T];
+  format?: (row: CollectionRecords[T]) => string;
 }

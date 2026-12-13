@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { Create, MutationsRecord } from '../../../../shared/pocketbase-types';
-import { formatCurrency } from '../../../../shared/format.util';
+import { formatCurrency, formatDateOnly } from '../../../../shared/format.util';
+import { formatDate } from '@angular/common';
 
 @Component({
   imports: [],
@@ -11,4 +12,6 @@ import { formatCurrency } from '../../../../shared/format.util';
 export class MutationRowItem {
   public readonly mutation = input.required<Create<'mutations'> | MutationsRecord>();
   protected readonly formatCurrency = formatCurrency;
+  protected readonly formatDate = formatDate;
+  protected readonly formatDateOnly = formatDateOnly;
 }

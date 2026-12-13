@@ -1,7 +1,7 @@
 <div class="wrapper">
   <div class="name-date">
     <p>{{ mutation().counterPartyName }}</p>
-    <p>{{ mutation().date }}</p>
+    <p>{{ formatDateOnly(mutation().date) }}</p>
   </div>
   <p>{{ mutation().description }}</p>
   <p class="amount"

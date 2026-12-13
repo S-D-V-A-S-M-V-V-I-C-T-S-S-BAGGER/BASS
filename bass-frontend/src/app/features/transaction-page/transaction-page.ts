@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { PocketBaseGrid } from '../../shared/pocket-base-grid/pocket-base-grid';
-import { GridConfig } from '../../shared/pocket-base-grid/model';
+import { GridConfig } from '../../shared/pocket-base-grid/grid-model';
+import { formatDateOnly } from '../../shared/format.util';
 
 @Component({
   imports: [PocketBaseGrid],
@@ -12,7 +13,7 @@ export class TransactionPage {
   protected config: GridConfig<'transactions'> = {
     collection: 'transactions',
     fields: [
-      { key: 'created' },
+      { key: 'created', format: (row) => formatDateOnly(row.created) },
       { key: 'user' },
       { key: 'amountChange' },
       { key: 'amountToBagger' },

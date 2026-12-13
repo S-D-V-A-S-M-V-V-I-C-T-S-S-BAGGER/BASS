@@ -7,7 +7,8 @@
   @for (row of data(); track $index) {
     <div class="grid-row">
       @for (field of config().fields; track $index) {
-        <p class="grid-row-item">{{ row[field.key] }}</p>
+        @let text = field.format ? field.format(row) : row[field.key];
+        <p class="grid-row-item"> {{ text }}</p>
       }
     </div>
   }
