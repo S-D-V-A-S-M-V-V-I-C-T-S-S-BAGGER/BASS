@@ -5,12 +5,15 @@
     border: 1px solid var(--border);
     height: 70px;
     column-gap: 4px;
+    padding: 4px;
     max-height: 70px;
+    border-radius: 8px;
 
 
     .amount {
       text-align: center;
       align-self: center;
+      border-radius: 8px;
 
       &.positive {
         background-color: var(--dark-green);
