@@ -1,0 +1,30 @@
+import { Component, effect, inject, input, signal } from '@angular/core';
+import { AnyRecord, GridConfig } from './model';
+import { GridLoaderService } from './services/grid-loader.service';
+import { CollectionRecords } from '../pocketbase-types';
+import { NotificationService } from '../services/notification.service';
+
+@Component({
+  imports: [],
+  selector: 'app-pocket-base-grid',
+  styleUrl: './pocket-base-grid.scss',
+  templateUrl: './pocket-base-grid.html',
+})
+export class PocketBaseGrid<T extends AnyRecord> {
+  public readonly config = input.required<GridConfig<T>>();
+  private readonly notification = inject(NotificationService);
+  private readonly gridLoader = inject(GridLoaderService);
+  private readonly data = signal<CollectionRecords[T][]>([]);
+  private readonly currentPage = signal(0);
+  private readonly _ = effect(() => {
+    this.gridLoader.loadData<T>(this.config().collection, this.currentPage()).subscribe({
+      next: (newData) => this.data.set(newData.items),
+      error: (err) =>
+        this.notification.handleNotification({
+          kind: 'error',
+          rawError: err,
+          title: 'Could not load grid.',
+        }),
+    });
+  });
+}

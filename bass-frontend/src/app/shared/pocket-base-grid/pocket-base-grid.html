@@ -1,0 +1,14 @@
+<div class="grid-wrapper">
+  <div class="grid-header">
+    @for (header of config().fields; track $index) {
+      <p class="grid-header-item">{{ header.key }}</p>
+    }
+  </div>
+  @for (row of data(); track $index) {
+    <div class="grid-row">
+      @for (field of config().fields; track $index) {
+        <p class="grid-row-item">{{ row[field.key] }}</p>
+      }
+    </div>
+  }
+</div>

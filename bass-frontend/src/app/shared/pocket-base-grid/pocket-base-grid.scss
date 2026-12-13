@@ -1,0 +1,46 @@
+:host {
+  .grid-wrapper {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    overflow-x: scroll;
+
+    .grid-header {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+
+      .grid-header-item {
+        padding: 8px;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 100%;
+        min-width: 200px;
+        background: var(--primary-light);
+
+        &:nth-child(even) {
+          background: var(--primary);
+        }
+      }
+    }
+
+    .grid-row {
+      display: flex;
+
+      .grid-row-item {
+        padding: 8px;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 100%;
+        min-width: 200px;
+
+        &:nth-child(odd) {
+          background: var(--brown);
+        }
+      }
+    }
+  }
+}
