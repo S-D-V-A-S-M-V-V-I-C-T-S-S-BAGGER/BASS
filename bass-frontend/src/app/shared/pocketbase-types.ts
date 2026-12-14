@@ -132,7 +132,7 @@ export type UsersRecord = {
 	emailVisibility?: boolean
 	id: string
 	isTreasurer?: boolean
-	name?: string
+	name: string
 	password: string
 	tokenKey: string
 	updated: IsoAutoDateString

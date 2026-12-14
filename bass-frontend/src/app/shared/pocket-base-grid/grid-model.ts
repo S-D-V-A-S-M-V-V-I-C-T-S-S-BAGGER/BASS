@@ -1,12 +1,13 @@
-import { CollectionRecords } from '../pocketbase-types';
+import { BaseSystemFields, CollectionRecords } from '../pocketbase-types';
 
 export type AnyRecord = keyof CollectionRecords;
-export interface GridConfig<T extends AnyRecord> {
+export interface GridConfig<T extends AnyRecord, E = unknown> {
   collection: T;
-  fields: GridConfigField<T>[];
+  expand?: string;
+  fields: GridConfigField<T, E>[];
 }
 
-export interface GridConfigField<T extends AnyRecord> {
+interface GridConfigField<T extends AnyRecord, E> {
   key: keyof CollectionRecords[T];
-  format?: (row: CollectionRecords[T]) => string;
+  format?: (row: CollectionRecords[T] & BaseSystemFields<E>) => string;
 }
